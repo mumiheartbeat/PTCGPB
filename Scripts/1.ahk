@@ -33,7 +33,7 @@ global currentPackIs4Card := false
 global currentPackIs6Card := false
 global injectSortMethod := "ModifiedAsc"  ; Default sort method (oldest accounts first)
 global injectMinPacks := 0       ; Minimum pack count for injection (0 = no minimum)
-global injectMaxPacks := 39      ; Maximum pack count for injection (default for regular "Inject")
+global injectMaxPacks := 96      ; Maximum pack count for injection (default for regular "Inject")
 global tesseractPath
 global waitForEligibleAccounts := 1  ; Enable/disable waiting (1 = wait, 0 = stop script)
 global maxWaitHours := 24             ; Maximum hours to wait before giving up (0 = wait forever)
@@ -47,7 +47,7 @@ avgtotalSeconds := 0
 global accountOpenPacks, accountFileName, accountFileNameOrig, accountFileNameTmp, accountHasPackInfo, ocrSuccess, packsInPool, packsThisRun, aminutes, aseconds, rerolls, rerollStartTime, maxAccountPackNum, cantOpenMorePacks, rerolls_local, rerollStartTime_local
 
 cantOpenMorePacks := 0
-maxAccountPackNum := 40
+maxAccountPackNum := 97
 aminutes := 0
 aseconds := 0
 
@@ -2442,6 +2442,18 @@ CheckPack(bonusPack := false) {
     }
 }
 
+CheckSpecialPack() {
+    ; Wait for cards to render before checking.
+    Loop {
+        if (FindBorders("lag", true) = 0)
+            break
+        Delay(1)
+    }
+    if (FindBorders("1starSP", true) = 0) { ; Special Pack 1 star not found, then is RGB
+        FoundRGB()
+    }
+}
+
 FoundRGB() {
     accountFullPath := ""
     accountFile := saveAccount("RGB", accountFullPath)
@@ -4740,12 +4752,10 @@ PackOpening(SpecialPack := false) {
 
     FindImageAndClick(0, 98, 116, 125, 5, "Opening", 239, 497) ;skip through cards until results opening screen
 
-    if (!SpecialPack) {
-        CheckPack()
+    if (SpecialPack) {
+        CheckSpecialPack()
     } else {
-        if (FindBorders("1starSP", true) == 0) { ; Special Pack 1 star not found, then is RGB
-            FoundRGB()
-        }
+        CheckPack()
     }
 
     if(!friendIDs && friendID = "" && accountOpenPacks >= maxAccountPackNum)
@@ -4768,7 +4778,14 @@ PackOpening(SpecialPack := false) {
         } else if(FindOrLoseImage(178, 193, 251, 282, , "Hourglass", 0, failSafeTime)) {
             break
         } else {
-            adbClick_wbb(146, 494) ;146, 494
+            ; Cycle through immersive animation skip button (238, 468), regular skip button (268, 502), and center-bottom (146, 494)
+            rem := Mod(A_Index, 3)
+            if (rem = 1)
+                adbClick_wbb(265, 502) ; Immersive card animation skip button
+            else if (rem = 2)
+                adbClick_wbb(268, 502) ; Regular Skip button
+            else
+                adbClick_wbb(146, 494) ; Center-bottom Next button
         }
         failSafeTime := (A_TickCount - failSafe) // 1000
         CreateStatusMessage("Waiting for Home`n(" . failSafeTime . "/45 seconds)")
@@ -4929,7 +4946,14 @@ HourglassOpening(HG := false, NEIRestart := true) {
         } else if(FindOrLoseImage(121, 465, 140, 485, , "ConfirmPack", 0, failSafeTime)) {
             break
         } else {
-            adbClick_wbb(146, 494) ;146, 494
+            ; Cycle through immersive animation skip button (238, 468), regular skip button (268, 502), and center-bottom (146, 494)
+            rem := Mod(A_Index, 3)
+            if (rem = 1)
+                adbClick_wbb(265, 502) ; Immersive card animation skip button
+            else if (rem = 2)
+                adbClick_wbb(268, 502) ; Regular Skip button
+            else
+                adbClick_wbb(146, 494) ; Center-bottom Next button
         }
         failSafeTime := (A_TickCount - failSafe) // 1000
         CreateStatusMessage("Waiting for ConfirmPack`n(" . failSafeTime . "/45 seconds)")
@@ -4958,7 +4982,14 @@ getFriendCode() {
         } else if(FindOrLoseImage(20, 500, 55, 530, , "Home", 0, failSafeTime)) {
             break
         } else {
-            adbclick_wbb(146, 494)
+            ; Cycle through immersive animation skip button (238, 468), regular skip button (268, 502), and center-bottom (146, 494)
+            rem := Mod(A_Index, 3)
+            if (rem = 1)
+                adbClick_wbb(265, 502) ; Immersive card animation skip button
+            else if (rem = 2)
+                adbClick_wbb(268, 502) ; Regular Skip button
+            else
+                adbclick_wbb(146, 494) ; Center-bottom Next button
         }
         failSafeTime := (A_TickCount - failSafe) // 1000
         CreateStatusMessage("Waiting for Home`n(" . failSafeTime . "/45 seconds)")
@@ -5110,7 +5141,14 @@ CreateAccountList(instance) {
     ; Clean up stale used accounts first
     CleanupUsedAccounts()
 
+    saveDir := A_ScriptDir "\..\Accounts\Saved"
+    if !FileExist(saveDir)
+        FileCreateDir, %saveDir%
+
     saveDir := A_ScriptDir "\..\Accounts\Saved\" . instance
+    if !FileExist(saveDir)
+        FileCreateDir, %saveDir%
+
     outputTxt := saveDir . "\list.txt"
     outputTxt_current := saveDir . "\list_current.txt"
     lastGeneratedFile := saveDir . "\list_last_generated.txt"
