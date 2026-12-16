@@ -25,6 +25,7 @@ global RESTART_LOOP_EXCEPTION := { message: "Restarting main loop" }
 global winTitle, changeDate, failSafe, openPack, Delay, failSafeTime, StartSkipTime, Columns, failSafe, scriptName, GPTest, StatusText, setSpeed, jsonFileName, pauseToggle, SelectedMonitorIndex, swipeSpeed, godPack, scaleParam, skipInvalidGP, deleteXML, packs, FriendID, AddFriend, Instances, showStatus, AutoSolo
 global triggerTestNeeded, testStartTime, firstRun, minStars, minStarsA2b, vipIdsURL
 global autoUseGPTest, autotest, autotest_time, A_gptest, TestTime, captureWebhookURL, tesseractPath, titleHeight
+global mainAutoPause, mainsAutoPauseCD
 
 deleteAccount := false
 scriptName := StrReplace(A_ScriptName, ".ahk")
@@ -60,6 +61,10 @@ IniRead, tesseractPath, %A_ScriptDir%\..\Settings.ini, UserSettings, tesseractPa
 IniRead, autoUseGPTest, %A_ScriptDir%\..\Settings.ini, UserSettings, autoUseGPTest, 0
 IniRead, TestTime, %A_ScriptDir%\..\Settings.ini, UserSettings, TestTime, 3600
 IniRead, captureWebhookURL, %A_ScriptDir%\..\Settings.ini, UserSettings, captureWebhookURL, ""
+
+IniRead, mainAutoPause, %A_ScriptDir%\..\Settings.ini, UserSettings, mainAutoPause, 0
+IniRead, mainsAutoPauseCD, %A_ScriptDir%\..\Settings.ini, UserSettings, mainsAutoPauseCD, 5
+
 global MuMuv5
 MuMuv5 := 1
 ; connect adb
@@ -180,17 +185,18 @@ Loop {
         failSafe := A_TickCount
         failSafeTime := 0
 
-
         Loop {
-            ; ===== 配合得卡機制換日前五分鐘暫停 =====
-            changeDate := getChangeDateTime() ; get server reset time
-            PauseStartTime := changeDate
-            PauseStartTime += -5, minutes
+            ; ===== 配合得卡機制換日前幾分鐘暫停 =====
+            if(mainAutoPause) {
+                changeDate := getChangeDateTime() ; get server reset time
+                PauseStartTime := changeDate
+                PauseStartTime += -%mainsAutoPauseCD%, minutes
 
-            if (A_Now >= PauseStartTime && A_Now < changeDate) {
-                FormatTime, currentFormattedTime, A_Now, HH:mm:ss
-                CreateStatusMessage("Auto Pausing... at " . currentFormattedTime ,,,, false)
-                pause
+                if (A_Now >= PauseStartTime && A_Now < changeDate) {
+                    FormatTime, currentFormattedTime, A_Now, HH:mm:ss
+                    CreateStatusMessage("Auto Pausing... at " . currentFormattedTime ,,,, false)
+                    pause
+                }
             }
             ; ====================================
 

@@ -87,6 +87,7 @@
         Lang["SortByText"] := "Sort By:"
 
         Lang["Txt_Latest"] := "Latest"
+        Lang["Txt_LegendOfTheSilverOcean"] := "Legend of the Silver Ocean"
         Lang["Txt_DualFusionMegaMewtwoX"] := "Dual Fusion: Mega Mewtwo X"
         Lang["Txt_DualFusionPikachu"] := "Dual Fusion: Pikachu"
         Lang["Txt_DeluxeMega"] := "Deluxe Pack: MEGA"
@@ -232,6 +233,7 @@
         Lang["SortByText"] := "注入排序："
 
         Lang["Txt_Latest"] := "Latest"
+        Lang["Txt_LegendOfTheSilverOcean"] := "銀海傳說"
         Lang["Txt_DualFusionMegaMewtwoX"] := "雙元融合 超級超夢X"
         Lang["Txt_DualFusionPikachu"] := "雙元融合 皮卡丘"
         Lang["Txt_DeluxeMega"] := "高級擴充包MEGA"
@@ -377,6 +379,7 @@
         Lang["SortByText"] := "注入序列："
 
         Lang["Txt_Latest"] := "Latest"
+        Lang["Txt_LegendOfTheSilverOcean"] := "銀海の伝説"
         Lang["Txt_DualFusionMegaMewtwoX"] := "デュアルフュージョン メガミュウツーX"
         Lang["Txt_DualFusionPikachu"] := "デュアルフュージョン ピカチュウ"
         Lang["Txt_DeluxeMega"] := "ハイクラスパック MEGA"
@@ -526,6 +529,7 @@
 
 
         Lang["Txt_Latest"] := "Latest"
+        Lang["Txt_LegendOfTheSilverOcean"] := "Legende des Silbernen Meeres"
         Lang["Txt_DualFusionMegaMewtwoX"] := "Duale Fusion: Mega-Mewtu X"
         Lang["Txt_DualFusionPikachu"] := "Duale Fusion: Pikachu"
         Lang["Txt_DeluxeMega"] := "Deluxepack: MEGA"

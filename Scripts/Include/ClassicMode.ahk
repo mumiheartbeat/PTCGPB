@@ -5,7 +5,7 @@
 
 global githubUser := "mumiheartbeat"
 global repoName := "PTCGPB"
-global localVersion := "8.0.3(C)" 
+global localVersion := "8.1.0(C)" 
 global jsonFileName := ""
 
 global scaleParam
@@ -121,6 +121,7 @@ LoadSettingsFromIni() {
     IniRead, DeluxeMega, %A_ScriptDir%\..\..\Settings.ini, UserSettings, DeluxeMega, 0
     IniRead, DualFusionMegaMewtwoX, %A_ScriptDir%\..\..\Settings.ini, UserSettings, DualFusionMegaMewtwoX, 0
     IniRead, DualFusionPikachu, %A_ScriptDir%\..\..\Settings.ini, UserSettings, DualFusionPikachu, 0
+    IniRead, LegendOfTheSilverOcean, %A_ScriptDir%\..\..\Settings.ini, UserSettings, LegendOfTheSilverOcean, 0
     
     IniRead, CheckShinyPackOnly, %A_ScriptDir%\..\..\Settings.ini, UserSettings, CheckShinyPackOnly, 0
     IniRead, TrainerCheck, %A_ScriptDir%\..\..\Settings.ini, UserSettings, TrainerCheck, 0
@@ -189,7 +190,7 @@ LoadSettingsFromIni() {
     IniRead, FutureBonusPos, %A_ScriptDir%\..\..\Settings.ini, UserSettings, FutureBonusPos, -1
     IniRead, ClaimMail, %A_ScriptDir%\..\..\Settings.ini, UserSettings, ClaimMail, 0
     IniRead, bonusWeekDate, %A_ScriptDir%\..\..\Settings.ini, UserSettings, bonusWeekDate, 0314
-    
+    IniRead, claimSpecialPack, %A_ScriptDir%\..\..\Settings.ini, UserSettings, claimSpecialPack, 1
 
 
     IniRead, captureWebhookURL, %A_ScriptDir%\..\..\Settings.ini, UserSettings, captureWebhookURL, ""
@@ -223,7 +224,7 @@ SaveAllSettings() {
   global autoLaunchMonitor, autoUseGPTest, TestTime
   global CheckShinyPackOnly, TrainerCheck, FullArtCheck, RainbowCheck, ShinyCheck, CrownCheck
   global InvalidCheck, ImmersiveCheck, PseudoGodPack, minStars, Palkia, Dialga, Arceus, Shining
-  global Mew, Pikachu, Charizard, Mewtwo, Solgaleo, Lunala, Buzzwole, Eevee, HoOh, Lugia, Suicune, Deluxe, MegaBlaziken, MegaGyarados, MegaAltaria, MegaCharizardY, MegaGardevoir, PaldeanWonders, MegaShine, PulsingAura, ParadoxDrive, EverydayWonders, RulerOfTheSkies, TeamRocketsAmbition, DeluxeMega, DualFusionMegaMewtwoX, DualFusionPikachu, slowMotion, ocrLanguage, clientLanguage
+  global Mew, Pikachu, Charizard, Mewtwo, Solgaleo, Lunala, Buzzwole, Eevee, HoOh, Lugia, Suicune, Deluxe, MegaBlaziken, MegaGyarados, MegaAltaria, MegaCharizardY, MegaGardevoir, PaldeanWonders, MegaShine, PulsingAura, ParadoxDrive, EverydayWonders, RulerOfTheSkies, TeamRocketsAmbition, DeluxeMega, DualFusionMegaMewtwoX, DualFusionPikachu, LegendOfTheSilverOcean, slowMotion, ocrLanguage, clientLanguage
   global CurrentVisibleSection, heartBeatDelay, sendAccountXml, showcaseEnabled, showcaseURL, isDarkTheme
   global useBackgroundImage, tesseractPath, applyRoleFilters, debugMode, tesseractOption, statusMessage
   global s4tEnabled, s4tSilent, s4t3Dmnd, s4t4Dmnd, s4t1Star, s4tGholdengo, s4tWP, s4tWPMinCards, s4tFoil, s4tTrainer, s4tRainbow, s4tFullart, s4tShiny
@@ -231,7 +232,7 @@ SaveAllSettings() {
   global spendHourGlass, openExtraPack, injectSortMethod, rowGap, SortByDropdown
   global waitForEligibleAccounts, maxWaitHours, skipMissionsInjectMissions, NineMod, Bankai, classicModeOnly
   global renameMode, renameAndSaveAndReload, targetUsername, renameXML, renameXMLwithFC, ChangeLNMode, targetLN
-  global redeemTokens, ClaimBonusWeek, claimAnnivCountdown, ClaimMail, AnnivPos, BonusWeekPos, FutureBonusPos, claimFutureBonusPrep, captureWebhookURL, insMonitorCD, bonusWeekDate
+  global redeemTokens, ClaimBonusWeek, claimAnnivCountdown, ClaimMail, AnnivPos, BonusWeekPos, FutureBonusPos, claimFutureBonusPrep, captureWebhookURL, insMonitorCD, bonusWeekDate, claimSpecialPack
 
   
   ; === MISSING ADVANCED SETTINGS VARIABLES ===
@@ -354,7 +355,7 @@ SaveAllSettings() {
   IniWrite, %DeluxeMega%, %A_ScriptDir%\..\..\Settings.ini, UserSettings, DeluxeMega
   IniWrite, %DualFusionMegaMewtwoX%, %A_ScriptDir%\..\..\Settings.ini, UserSettings, DualFusionMegaMewtwoX
   IniWrite, %DualFusionPikachu%, %A_ScriptDir%\..\..\Settings.ini, UserSettings, DualFusionPikachu
-  
+  IniWrite, %LegendOfTheSilverOcean%, %A_ScriptDir%\..\..\Settings.ini, UserSettings, LegendOfTheSilverOcean
 
   ; Card Detection
   IniWrite, %CheckShinyPackOnly%, %A_ScriptDir%\..\..\Settings.ini, UserSettings, CheckShinyPackOnly
@@ -422,11 +423,8 @@ SaveAllSettings() {
   IniWrite, %captureWebhookURL%, %A_ScriptDir%\..\..\Settings.ini, UserSettings, captureWebhookURL
   IniWrite, %insMonitorCD%, %A_ScriptDir%\..\..\Settings.ini, UserSettings, insMonitorCD
   IniWrite, %bonusWeekDate%, %A_ScriptDir%\..\..\Settings.ini, UserSettings, bonusWeekDate
+  IniWrite, %claimSpecialPack%, %A_ScriptDir%\..\..\Settings.ini, UserSettings, claimSpecialPack
 
-
-  
-  
-  
 
   ; FIXED: Debug logging if enabled
   if (debugMode) {
@@ -622,11 +620,11 @@ Gui, Add, GroupBox, x255 y440 w240 h150 %sectionColor%, Claim Bonus Settings
 Gui, Add, Checkbox, % (redeemTokens ? "Checked" : "") " vredeemTokens x270 y465 " . sectionColor, Redeem Tokens
 Gui, Add, Checkbox, % (ClaimBonusWeek ? "Checked" : "") " vClaimBonusWeek x270 y490 " . sectionColor, Bonus Week  Date: 
 Gui, Add, Edit, vbonusWeekDate  w35 x410 y488 h20 -E0x200 Background2A2A2A cWhite Center, %bonusWeekDate%
-Gui, Add, Checkbox, % (claimAnnivCountdown ? "Checked" : "") " vclaimAnnivCountdown x270 y515 " . sectionColor , Claim 1st Anniv Bonus
+Gui, Add, Checkbox, % (claimFutureBonusPrep ? "Checked" : "") " vclaimFutureBonusPrep x270 y515 " . sectionColor , Future Bonus (Prep)
 Gui, Add, Checkbox, % (ClaimMail ? "Checked" : "") " vClaimMail x270 y540 " . sectionColor , Claim Mailbox
-Gui, Add, Checkbox, % (claimFutureBonusPrep ? "Checked" : "") " vclaimFutureBonusPrep x270 y565 " . sectionColor , Future Bonus (Prep)
+Gui, Add, Checkbox, % (claimSpecialPack ? "Checked" : "") " vclaimSpecialPack x270 y565 " . sectionColor , Claim Special Pack
 
-claimBonusPos := "-1|-2|-3|-4|-5|-6"
+claimBonusPos := "-1|-2|-3|-4|-5|-6|-7"
 
 if (claimBonusPos != "")
 {
@@ -644,8 +642,7 @@ if (claimBonusPos != "")
 }
 
 Gui, Add, DropDownList, vBonusWeekPos choose%defaultBonusWeekPos% x450 y488 w35 Background2A2A2A cWhite, %claimBonusPos%
-Gui, Add, DropDownList, vAnnivPos choose%defaultAnnivPos% x450 y513 w35 Background2A2A2A cWhite, %claimBonusPos%
-Gui, Add, DropDownList, vFutureBonusPos choose%defaultFutureBonusPos% x450 y563 w35 Background2A2A2A cWhite, %claimBonusPos%
+Gui, Add, DropDownList, vFutureBonusPos choose%defaultFutureBonusPos% x450 y513 w35 Background2A2A2A cWhite, %claimBonusPos%
 
 ; ========== Column 3 ==========
 ; ==============================
@@ -708,6 +705,7 @@ Gui, Add, Tab3, x505 y275 w240 h215 vextrafunctions Theme0 cFFDDAA, C1s|Rename|C
 Gui, Tab, 1 
 Gui, Add, Checkbox, % (DualFusionMegaMewtwoX ? "Checked" : "") " vDualFusionMegaMewtwoX x520 y310 " . sectionColor, % currentDictionary.Txt_DualFusionMegaMewtwoX
 Gui, Add, Checkbox, % (DualFusionPikachu ? "Checked" : "") " vDualFusionPikachu x520 y335 " . sectionColor, % currentDictionary.Txt_DualFusionPikachu
+Gui, Add, Checkbox, % (LegendOfTheSilverOcean ? "Checked" : "") " vLegendOfTheSilverOcean x520 y360 " . sectionColor, % currentDictionary.Txt_LegendOfTheSilverOcean
 
 ; ========== Rename Setting ==========
 Gui, Tab, 2 
@@ -1744,6 +1742,8 @@ StartBot:
         Selected.Push("DualFusionMegaMewtwoX")
     if(DualFusionPikachu)
         Selected.Push("DualFusionPikachu")
+    if(LegendOfTheSilverOcean)
+        Selected.Push("LegendOfTheSilverOcean")
 
     for index, value in Selected {
         if(index = Selected.MaxIndex())
@@ -1778,7 +1778,7 @@ StartBot:
         detectionMsg .= ", InvalidCheck"
 
 
-    settingsToRead := ["CheckFolder", "claimAnnivCountdown", "claimMail", "renameMode", "claimBonusWeek", "ChangeLNMode"]
+    settingsToRead := ["CheckFolder", "claimAnnivCountdown", "claimMail", "renameMode", "claimBonusWeek", "ChangeLNMode", "claimSpecialPack"]
     settingsValue := {} 
 
     Loop, % settingsToRead.Length()

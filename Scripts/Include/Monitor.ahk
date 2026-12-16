@@ -22,6 +22,7 @@ IniRead, mainsMonitorCD, %settingsPath%, UserSettings, mainsMonitorCD, 20
 IniRead, runMain,  %A_ScriptDir%\..\..\Settings.ini, UserSettings, runMain, 0
 IniRead, Mains,  %A_ScriptDir%\..\..\Settings.ini, UserSettings, Mains, 1
 IniRead, mainMonitor, %A_ScriptDir%\..\..\Settings.ini, UserSettings, mainMonitor , 0
+IniRead, mainAutoPause, %A_ScriptDir%\..\..\Settings.ini, UserSettings, mainAutoPause, 0
 mumuFolder = %folderPath%\MuMuPlayerGlobal-12.0
 if !FileExist(mumuFolder)
     mumuFolder = %folderPath%\MuMu Player 12
@@ -88,9 +89,11 @@ Loop {
         Loop %Mains% {
 
             ; ===== 配合得卡機制換日後一小時Main暫停也不會重啟 =====
-            changeDate := getChangeDateTime() ; get server reset time
-            PauseEndTime := changeDate
-            PauseEndTime += 60, minutes
+            if(mainAutoPause){
+                changeDate := getChangeDateTime() ; get server reset time
+                PauseEndTime := changeDate
+                PauseEndTime += 1, hours
+            }
             ; =================================================
 
             instanceNum := "Main"

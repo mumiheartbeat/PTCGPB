@@ -22,7 +22,7 @@ WinHide % "ahk_id " DllCall("GetConsoleWindow", "ptr")
 global RESTART_LOOP_EXCEPTION := { message: "Restarting main loop" }
 global winTitle, changeDate, failSafe, openPack, Delay, failSafeTime, StartSkipTime, Columns, failSafe, scriptName, GPTest, StatusText, setSpeed, jsonFileName, pauseToggle, SelectedMonitorIndex, swipeSpeed, godPack, scaleParam, deleteMethod, packs, FriendID, friendIDs, Instances, username, friendCode, stopToggle, friended, runMain, Mains, showStatus, injectMethod, packMethod, loadDir, loadedAccount, nukeAccount, CheckShinyPackOnly, TrainerCheck, FullArtCheck, RainbowCheck, ShinyCheck, dateChange, foundGP, friendsAdded, PseudoGodPack, packArray, CrownCheck, ImmersiveCheck, InvalidCheck, slowMotion, screenShot, accountFile, invalid, starCount, keepAccount
 global twoPlusOne, twoPlusDia
-global Mewtwo, Charizard, Pikachu, Mew, Dialga, Palkia, Arceus, Shining, Solgaleo, Lunala, Buzzwole, Eevee, HoOh, Lugia, Suicune, Deluxe, MegaBlaziken, MegaGyarados, MegaAltaria, MegaCharizardY, MegaGardevoir, Latest, PaldeanWonders, MegaShine, PulsingAura, ParadoxDrive, EverydayWonders, RulerOfTheSkies, TeamRocketsAmbition, DeluxeMega, DualFusionMegaMewtwoX, DualFusionPikachu
+global Mewtwo, Charizard, Pikachu, Mew, Dialga, Palkia, Arceus, Shining, Solgaleo, Lunala, Buzzwole, Eevee, HoOh, Lugia, Suicune, Deluxe, MegaBlaziken, MegaGyarados, MegaAltaria, MegaCharizardY, MegaGardevoir, Latest, PaldeanWonders, MegaShine, PulsingAura, ParadoxDrive, EverydayWonders, RulerOfTheSkies, TeamRocketsAmbition, DeluxeMega, DualFusionMegaMewtwoX, DualFusionPikachu, LegendOfTheSilverOcean
 global shinyPacks, minStars, minStarsShiny
 global DeadCheck
 global s4tEnabled, s4tSilent, s4t3Dmnd, s4t4Dmnd, s4t1Star, s4tGholdengo, s4tFoil, s4tTrainer, s4tRainbow, s4tFullArt, s4tShiny, s4tDiscordWebhookURL, s4tDiscordUserId, s4tSendAccountXml
@@ -73,7 +73,7 @@ dbg_bbox_click :=0
 
 global newPlayerName, renameMode, renameAndSaveAndReload, targetUsername, renameXML, renameOcrText, renameXMLwithFC, userFriendCode
 global ChangeLNMode, targetLN, Checkfolder, sendAccountXml, folderWebhookURL, folderNO, stardustValue, Packages
-global ModSets, NineModStatus, indivPackMode, changeLNposY, Dashboard, claimMail, altWebhookSettings, altdiscordWebhookURL, AltdiscordUserId, autoRestartMode, autoRestartTimes, restartGameCount, needToReturnSocial
+global ModSets, NineModStatus, indivPackMode, changeLNposY, Dashboard, claimMail, claimSpecialPack, altWebhookSettings, altdiscordWebhookURL, AltdiscordUserId, autoRestartMode, autoRestartTimes, restartGameCount, needToReturnSocial
 global secondWebhook
 scriptName := StrReplace(A_ScriptName, ".ahk")
 winTitle := scriptName
@@ -115,9 +115,10 @@ IniRead, minStarsShiny, %A_ScriptDir%\..\Settings.ini, UserSettings, minStarsShi
 IniRead, twoPlusOne, %A_ScriptDir%\..\Settings.ini, UserSettings, twoPlusOne, 0
 IniRead, twoPlusDia, %A_ScriptDir%\..\Settings.ini, UserSettings, twoPlusDia, 0
 
-IniRead, Latest, %A_ScriptDir%\..\Settings.ini, UserSettings, Latest, 0
-IniRead, DualFusionPikachu, %A_ScriptDir%\..\Settings.ini, UserSettings, DualFusionPikachu, 1
-IniRead, DualFusionMegaMewtwoX, %A_ScriptDir%\..\Settings.ini, UserSettings, DualFusionMegaMewtwoX, 1
+IniRead, Latest, %A_ScriptDir%\..\Settings.ini, UserSettings, Latest, 1
+IniRead, LegendOfTheSilverOcean, %A_ScriptDir%\..\Settings.ini, UserSettings, LegendOfTheSilverOcean, 0
+IniRead, DualFusionPikachu, %A_ScriptDir%\..\Settings.ini, UserSettings, DualFusionPikachu, 0
+IniRead, DualFusionMegaMewtwoX, %A_ScriptDir%\..\Settings.ini, UserSettings, DualFusionMegaMewtwoX, 0
 IniRead, DeluxeMega, %A_ScriptDir%\..\Settings.ini, UserSettings, DeluxeMega, 0
 IniRead, TeamRocketsAmbition, %A_ScriptDir%\..\Settings.ini, UserSettings, TeamRocketsAmbition, 0
 IniRead, RulerOfTheSkies, %A_ScriptDir%\..\Settings.ini, UserSettings, RulerOfTheSkies, 0
@@ -191,7 +192,8 @@ IniRead, Checkfolder, %A_ScriptDir%\..\Settings.ini, UserSettings, Checkfolder, 
 IniRead, folderWebhookURL, %A_ScriptDir%\..\Settings.ini, UserSettings, folderWebhookURL
 IniRead, NineModStatus, %A_ScriptDir%\..\Settings.ini, UserSettings, NineMod, 0
 IniRead, indivPackMode, %A_ScriptDir%\..\Settings.ini, UserSettings, indivPackMode, 0
-IniRead, claimMail, %A_ScriptDir%\..\Settings.ini, UserSettings, claimMail, 0 
+IniRead, claimMail, %A_ScriptDir%\..\Settings.ini, UserSettings, claimMail, 0
+IniRead, claimSpecialPack, %A_ScriptDir%\..\Settings.ini, UserSettings, claimSpecialPack, 0
 IniRead, Dashboard, %A_ScriptDir%\..\Settings.ini, UserSettings, Dashboard, 0
 
 IniRead, altWebhookSettings, %A_ScriptDir%\..\Settings.ini, UserSettings, altWebhookSettings, 0
@@ -205,7 +207,7 @@ IniRead, secondWebhook, %A_ScriptDir%\..\Settings.ini, UserSettings, secondWebho
 
 
 MuMuv5 := 1
-pokemonList := ["Mewtwo", "Charizard", "Pikachu", "Mew", "Dialga", "Palkia", "Arceus", "Shining", "Solgaleo", "Lunala", "Buzzwole", "Eevee", "HoOh", "Lugia", "Suicune", "Deluxe", "MegaBlaziken", "MegaGyarados", "MegaAltaria", "MegaCharizardY", "MegaGardevoir", "Latest", "PaldeanWonders", "MegaShine", "PulsingAura", "ParadoxDrive", "EverydayWonders", "RulerOfTheSkies", "TeamRocketsAmbition", "DeluxeMega", "DualFusionMegaMewtwoX", "DualFusionPikachu"]
+pokemonList := ["Mewtwo", "Charizard", "Pikachu", "Mew", "Dialga", "Palkia", "Arceus", "Shining", "Solgaleo", "Lunala", "Buzzwole", "Eevee", "HoOh", "Lugia", "Suicune", "Deluxe", "MegaBlaziken", "MegaGyarados", "MegaAltaria", "MegaCharizardY", "MegaGardevoir", "Latest", "PaldeanWonders", "MegaShine", "PulsingAura", "ParadoxDrive", "EverydayWonders", "RulerOfTheSkies", "TeamRocketsAmbition", "DeluxeMega", "DualFusionMegaMewtwoX", "DualFusionPikachu", "LegendOfTheSilverOcean"]
 shinyPacks := {"Shining": 1, "Solgaleo": 1, "Lunala": 1, "Buzzwole": 1, "Eevee": 1, "HoOh": 1, "Lugia": 1, "Suicune": 1, "Deluxe": 1, "MegaBlaziken": 1, "MegaGyarados": 1, "MegaAltaria": 1}
 
 PlatinConfig := { "menuName": "Platin", "menuX1": 38, "menuY1": 145, "menuX2": 65, "menuY2": 170, "menuCX": 18, "menuCY": 109
@@ -1705,7 +1707,7 @@ FindOrLoseImage(X1, Y1, X2, Y2, searchVariation := "", imageName := "DEFAULT", E
         pNeedle := GetNeedle(Path)
         vRet := Gdip_ImageSearch_wbb(pBitmap, pNeedle, vPosXY, 110, 180, 165, 200, 60)
         if (vRet = 1) {
-            if(deleteMethod = "13 Pack") {
+            if(!claimSpecialPack || deleteMethod = "13 Pack") {
                 adbClick_wbb(75, 380) ; click cancel
             } else {
                 adbClick_wbb(200, 380) ; click OK
@@ -4329,8 +4331,8 @@ SelectPack(HG := false) {
     packy := HomeScreenAllPackY
 
     ; 按照主畫面卡包位置順序 [左, 中, 右]
-    HomeScreenlist := ["TeamRocketsAmbition", "DualFusionMegaMewtwoX", "DualFusionPikachu"]
-    Latestlist := ["DualFusionMegaMewtwoX", "DualFusionPikachu"]
+    HomeScreenlist := ["TeamRocketsAmbition", "LegendOfTheSilverOcean", "DualFusionMegaMewtwoX"]
+    Latestlist := ["LegendOfTheSilverOcean"]
 
     if (openPack == "Latest") {
         Random, rand, 1, Latestlist.Length()
@@ -4432,17 +4434,20 @@ SelectPack(HG := false) {
     }
 
     if(inselectexpansionscreen) {
-        if (openPack == "DualFusionMegaMewtwoX" || openPack == "DualFusionPikachu") {
+        if (openPack == "LegendOfTheSilverOcean" || openPack == "DualFusionMegaMewtwoX" || openPack == "DualFusionPikachu") {
             adbClick(61, 460)
             Delay(1)
             FindImageAndClick(88, 445, 104, 475, , "Bpacks", 150, 460, sleepTime) ;C系列也用B的辨識圖片
             Delay(1)
-            if (openPack == "DualFusionMegaMewtwoX"){
+            if (openPack == "LegendOfTheSilverOcean"){
                 packy := SelectExpansionFirstRowY
-                packx := SelectExpansionLeftCollumnMiddleX + 2PackExpansionLeft
+                packx := SelectExpansionLeftCollumnMiddleX
+            } else if (openPack == "DualFusionMegaMewtwoX"){
+                packy := SelectExpansionFirstRowY
+                packx := SelectExpansionRightCollumnMiddleX + 2PackExpansionLeft
             } else if (openPack == "DualFusionPikachu") {
                 packy := SelectExpansionFirstRowY
-                packx := SelectExpansionLeftCollumnMiddleX + 2PackExpansionRight
+                packx := SelectExpansionRightCollumnMiddleX + 2PackExpansionRight
             } 
 		}
 
@@ -5704,7 +5709,7 @@ GetEventRewards(frommain := true){
     adbSwipeY2 := Round((453 - 44) / 489 * 960)
     adbSwipeParams2 := adbSwipeX3 . " " . adbSwipeY2 . " " . adbSwipeX4 . " " . adbSwipeY2 . " " . swipeSpeed
     if (frommain){
-        FindImageAndClick(2, 85, 34, 120, , "Missions", 261, 478, 500)
+        FindImageAndClick(175, 490, 198, 515, , "Missions2", 261, 478, 500)
     }
     Delay(4)
 
@@ -6560,7 +6565,8 @@ FutureBonusPrep() {
         CreateStatusMessage("Waiting for Trace`n(" . failSafeTime . "/45 seconds)")
         Delay(1)
     }
-    
+    FindImageAndClick(225, 444, 272, 470, , "Premium2", 220, 465, 500) ; click Premium mission to prevent when bonusweek finish at pos-2 can not switch missons
+
     IniRead, FutureBonusPos, %A_ScriptDir%\..\Settings.ini, UserSettings, FutureBonusPos, 0
     FutureBonuslooptime := FutureBonusPos * (-1) -1 
     if(FutureBonuslooptime){

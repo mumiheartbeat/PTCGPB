@@ -13,11 +13,11 @@ global STATIC_BRUSH := 0
 
 githubUser := "mumiheartbeat"
 repoName := "PTCGPB"
-localVersion := "v8.0.3"
+localVersion := "v8.1.0"
 scriptFolder := A_ScriptDir
 zipPath := A_Temp . "\update.zip"g
 extractPath := A_Temp . "\update"
-intro := "Dual Fusion"
+intro := "Legend of the Silver Ocean"
 ; GUI dimensions
 global GUI_WIDTH := 377 
 global GUI_HEIGHT := 677
@@ -422,7 +422,7 @@ NextStep:
         global autoLaunchMonitor, autoUseGPTest, TestTime
         global CheckShinyPackOnly, TrainerCheck, FullArtCheck, RainbowCheck, ShinyCheck, CrownCheck
         global InvalidCheck, ImmersiveCheck, PseudoGodPack, minStars, Palkia, Dialga, Arceus, Shining
-        global Mew, Pikachu, Charizard, Mewtwo, Solgaleo, Lunala, Buzzwole, Eevee, HoOh, Lugia, Suicune, Deluxe, MegaBlaziken, MegaGyarados, MegaAltaria, MegaCharizardY, MegaGardevoir, Latest, PaldeanWonders, MegaShine, PulsingAura, ParadoxDrive, EverydayWonders, RulerOfTheSkies, TeamRocketsAmbition, DeluxeMega, DualFusionMegaMewtwoX, DualFusionPikachu, slowMotion, ocrLanguage, clientLanguage
+        global Mew, Pikachu, Charizard, Mewtwo, Solgaleo, Lunala, Buzzwole, Eevee, HoOh, Lugia, Suicune, Deluxe, MegaBlaziken, MegaGyarados, MegaAltaria, MegaCharizardY, MegaGardevoir, Latest, PaldeanWonders, MegaShine, PulsingAura, ParadoxDrive, EverydayWonders, RulerOfTheSkies, TeamRocketsAmbition, DeluxeMega, DualFusionMegaMewtwoX, DualFusionPikachu, LegendOfTheSilverOcean, slowMotion, ocrLanguage, clientLanguage
         global CurrentVisibleSection, heartBeatDelay, sendAccountXml, showcaseEnabled, showcaseURL, isDarkTheme
         global useBackgroundImage, tesseractPath, applyRoleFilters, debugMode, tesseractOption, statusMessage
         global s4tEnabled, s4tSilent, s4t3Dmnd, s4t4Dmnd, s4t1Star, s4tGholdengo, s4tWP, s4tWPMinCards
@@ -2151,6 +2151,7 @@ NextStep:
             IniRead, DeluxeMega, Settings.ini, UserSettings, DeluxeMega, 0
             IniRead, DualFusionMegaMewtwoX, Settings.ini, UserSettings, DualFusionMegaMewtwoX, 0
             IniRead, DualFusionPikachu, Settings.ini, UserSettings, DualFusionPikachu, 0
+            IniRead, LegendOfTheSilverOcean, Settings.ini, UserSettings, LegendOfTheSilverOcean, 0
             IniRead, Latest, Settings.ini, UserSettings, Latest, 1
             
             
@@ -4378,6 +4379,8 @@ StartBot:
         Selected.Push("DualFusionMegaMewtwoX")
     if(DualFusionPikachu)
         Selected.Push("DualFusionPikachu")
+    if(LegendOfTheSilverOcean)
+        Selected.Push("LegendOfTheSilverOcean")
 
     for index, value in Selected {
         if(index = Selected.MaxIndex())
@@ -4412,7 +4415,7 @@ StartBot:
         detectionMsg .= ", InvalidCheck"
 
 
-    settingsToRead := ["CheckFolder", "claimAnnivCountdown", "claimMail", "renameMode", "claimBonusWeek", "ChangeLNMode"]
+    settingsToRead := ["CheckFolder", "claimAnnivCountdown", "claimMail", "renameMode", "claimBonusWeek", "ChangeLNMode", "claimSpecialPack"]
     settingsValue := {}
 
     Loop, % settingsToRead.Length()
